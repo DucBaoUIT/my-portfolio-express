@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <%- include('partials/head', { title: `${site.name} · ${site.role}`, description: site.tagline }) %>
+  </head>
+  <body>
+    <%- include('partials/nav', { site }) %>
+
+    <main class="container" id="top">
+      <section class="card hero">
+        <div class="hero-meta">
+          <p class="muted"> <%= site.location %> </p>
+          <h1><span class="name"><%= site.name %></span> — <span class="role"><%= site.role %></span></h1>
+          <p class="tagline"><%= site.tagline %></p>
+
+          <div class="cta-row">
+            <a class="btn primary" href="mailto:<%= site.email %>">Email me</a>
+            <a class="btn" href="<%= site.links.github %>" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="btn" href="<%= site.links.linkedin %>" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+
+          <div class="pills">
+            <% (site.skills || []).forEach((s) => { %>
+              <span class="pill"><%= s %></span>
+            <% }) %>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <h2>About</h2>
+        <p class="lead"><%= site.bio %></p>
+      </section>
+
+      <section class="section" id="experience">
+        <h2>Experience</h2>
+        <div class="grid">
+          <% (site.experience || []).forEach((item) => { %>
+            <article class="card">
+              <div class="row space">
+                <h3><%= item.title %> · <%= item.company %></h3>
+                <p class="muted"><%= item.period %></p>
+              </div>
+              <ul>
+                <% (item.highlights || []).forEach((h) => { %>
+                  <li><%= h %></li>
+                <% }) %>
+              </ul>
+            </article>
+          <% }) %>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <h2>Projects</h2>
+        <div class="grid two">
+          <% (site.projects || []).forEach((p) => { %>
+            <a class="card link-card" href="<%= p.href %>" target="_blank" rel="noreferrer">
+              <div class="row space">
+                <h3><%= p.name %></h3>
+                <span class="muted">View</span>
+              </div>
+              <p class="muted"><%= p.description %></p>
+              <div class="pills">
+                <% (p.tech || []).forEach((t) => { %>
+                  <span class="pill"><%= t %></span>
+                <% }) %>
+              </div>
+            </a>
+          <% }) %>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <h2>Contact</h2>
+        <p>Best way to reach me: <a href="mailto:<%= site.email %>"><%= site.email %></a>.</p>
+      </section>
+
+      <%- include('partials/footer', { site, year }) %>
+    </main>
+  </body>
+</html>

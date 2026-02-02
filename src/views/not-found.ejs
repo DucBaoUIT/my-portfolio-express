@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <%- include('partials/head', { title: `Not Found · ${site.name}`, description: site.tagline }) %>
+  </head>
+  <body>
+    <%- include('partials/nav', { site }) %>
+
+    <main class="container" id="top">
+      <section class="card">
+        <h1>404</h1>
+        <p class="muted">That page doesn’t exist.</p>
+        <p><a class="btn" href="/">Go home</a></p>
+      </section>
+
+      <footer class="footer">
+        <p class="muted">© <%= new Date().getFullYear() %> <%= site.name %></p>
+      </footer>
+    </main>
+  </body>
+</html>
